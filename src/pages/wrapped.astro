@@ -1,0 +1,149 @@
+---
+import Base from '../layouts/Base.astro';
+
+// One entry per slide, in order. Images live in public/wrapped/NN.webp (1080 × 1350).
+const slides = [
+  'Cover: My 2026, Wrapped. A year of building, pitching and refreshing my inbox. A photo of Olamide captioned "the guy in question", and a sticky note: Featuring Paddy, 8 no’s, 1 ghost and one Fedora laptop.',
+  'Track 1, 6 January: I quit my job and wrote my future self a to-do list. The letter’s six goals: implement transformers from scratch, 5 more portfolio projects, finish grad school applications, IELTS band 8, scale NexR’s backend, and get into an ML research fellowship.',
+  'Track 2, 9 June: June me marked the script. 3 out of 6, plus one job. Transformers: not yet. Portfolio projects: did 6. Grad school applications: not yet. IELTS: 8.0 overall. NexR’s backend: scaled. Fellowship: no, but I got a new job.',
+  'Your top genre: "Unfortunately,". 8 no’s and 1 ghost, on repeat all year: a grad school, the Google Cloud hackathon, the Qwen hackathon, Google for Startups on the first try, the Upskill MacBook, a big scholarship, and two rounds of the Avec MacBook contest. Ghosted: 1, a pitch video still on read.',
+  'On repeat: MacBooks chased: 4. MacBooks won: 0. Three hackathons, Upskill by Cardtonic, the Avec contest with a heartfelt essay (top 26%), and Avec again with Steve Jobs’ words (top 49%). Still typing this on a dual-boot Fedora laptop.',
+  'Upskill 4.0 by Cardtonic: 248 out of 28,448 applicants, and I was one of them. Top 1% of applicants, bottom 100% of MacBook owners. Shortlisted 6 September, assessment passed 12 September, interview 30 September, "Unfortunately" 9 October, on stage at DevFest pitching anyway 10 October.',
+  'Plot twist, Avec contest round 2: I pitched an AI judge with Steve Jobs’ words. The judge called it a refreshingly humble approach. I asked if it recognised the lines. It said: "Hold up, I need to go fetch a human." Result: top 49%. My own essay did better.',
+  'Your top artist: Paddy. 348 days and counting. GradPaddy is a study abroad copilot for grad school applicants. It started as my own tool. Now it’s a company. 950+ commits, 246 merged PRs, 2 co-founders.',
+  'The fans: 151 people on the GradPaddy waitlist, 99 of them in the first 3 days. 46 students tried the beta. $2,000 in Google Cloud credits: Google said no once, then yes.',
+  'Most replayed, sadly: 21 students in the beta’s busiest week, down to 2 a week by early December. We don’t talk about this one. Kidding, we do: getting students to come back on their own is the whole job now.',
+  'Live shows: 2. Times we were booked: 0. Photos of the GradPaddy pitches on stage at DevFest Ajah on 10 October and the iDICE Summit on 18 November. Sticky note: Receipts, in case you thought I was capping.',
+  'Bonus tracks, side quests that actually hit: IELTS 8.0, a new job in May with a super cool, healthy team, and a published paper in the Nigerian Journal of Technology. Also applied for a big scholarship; track 4 tells you how that went.',
+  'Coming in 2027, next year’s tracklist: launch GradPaddy, get students coming back to it on their own, MacBook attempt 5, implement transformers from scratch. Note to June 2027 me: mark this one gently.',
+  'That’s a wrap. Thanks for listening. 8 no’s, 1 ghost, 0 MacBooks, and still building. Your turn: what was your 2026’s top genre?',
+];
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<Base
+  title="My 2026, Wrapped · Olamide Balogun"
+  description="A year of building, pitching and refreshing my inbox, in 14 slides."
+  path="/wrapped/"
+  image="/images/og-wrapped.jpg"
+>
+  <header class="article-head">
+    <h1>My 2026, Wrapped</h1>
+    <p class="small">A year of building, pitching and refreshing my inbox, in 14 slides. Swipe on a phone, or use the buttons or arrow keys.</p>
+  </header>
+
+  <div class="wrapped" role="region" aria-roledescription="carousel" aria-label="My 2026, Wrapped">
+    <div class="wrapped-track" tabindex="0">
+      {slides.map((alt, i) => (
+        <figure class="wrapped-slide" aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}`}>
+          <img
+            src={`/wrapped/${pad(i + 1)}.webp`}
+            width="1080"
+            height="1350"
+            alt={alt}
+            loading={i < 2 ? 'eager' : 'lazy'}
+            decoding="async"
+          />
+        </figure>
+      ))}
+    </div>
+    <div class="wrapped-controls">
+      <button type="button" data-step="-1" aria-label="Previous slide">Previous</button>
+      <span class="wrapped-count" aria-live="polite">1 / {slides.length}</span>
+      <button type="button" data-step="1" aria-label="Next slide">Next</button>
+    </div>
+  </div>
+
+  <p class="small wrapped-pdf">Also as a <a href="/wrapped/2026-wrapped.pdf">PDF</a> (2.3 MB).</p>
+</Base>
+
+<style>
+  /* Sized so a whole slide fits on screen: 4:5 slides, capped by viewport height. */
+  .wrapped { width: min(100%, calc((100svh - 10rem) * 0.8)); margin: 1.5rem auto 0; }
+  .wrapped-track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 100%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    box-shadow: 0 1px 0 var(--rule), 0 0 0 1px var(--rule);
+  }
+  .wrapped-track::-webkit-scrollbar { display: none; }
+  .wrapped-track:focus-visible { outline: 2px solid var(--rust); outline-offset: 3px; }
+  .wrapped-slide { margin: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+  .wrapped-slide img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; }
+  .wrapped-controls { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 0.75rem; font-size: 1rem; }
+  .wrapped-controls button {
+    font: inherit;
+    color: var(--rust);
+    background: none;
+    border: 1px solid var(--rule);
+    padding: 0.35rem 0.9rem;
+    cursor: pointer;
+  }
+  .wrapped-controls button:hover:not(:disabled) { color: var(--ink); border-color: var(--ink-2); }
+  .wrapped-controls button:focus-visible { outline: 2px solid var(--rust); outline-offset: 2px; }
+  .wrapped-controls button:disabled { color: var(--ink-2); opacity: 0.5; cursor: default; }
+  .wrapped-count { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .wrapped-pdf { text-align: center; margin-top: 1.25rem; }
+  @media print {
+    .wrapped { width: 100%; }
+    .wrapped-track { display: block; overflow: visible; box-shadow: none; }
+    .wrapped-slide { break-inside: avoid; margin-bottom: 1rem; }
+    .wrapped-controls { display: none; }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.wrapped');
+  const track = root?.querySelector<HTMLElement>('.wrapped-track');
+  if (root && track) {
+    const count = root.querySelector<HTMLElement>('.wrapped-count')!;
+    const prev = root.querySelector<HTMLButtonElement>('[data-step="-1"]')!;
+    const next = root.querySelector<HTMLButtonElement>('[data-step="1"]')!;
+    const total = track.children.length;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const width = () => track.clientWidth;
+
+    let index = 0; // slide in view
+    let target: number | null = null; // slide a button or key press is scrolling to
+    let clearTarget = 0;
+    let frame = 0;
+
+    const render = () => {
+      const shown = target ?? index;
+      count.textContent = `${shown + 1} / ${total}`;
+      prev.disabled = shown === 0;
+      next.disabled = shown === total - 1;
+    };
+
+    // Steps from the slide being scrolled to, so quick repeated presses don't fall behind.
+    const step = (by: number) => {
+      target = Math.max(0, Math.min(total - 1, (target ?? index) + by));
+      track.scrollTo({ left: target * width(), behavior: reduceMotion ? 'auto' : 'smooth' });
+      clearTimeout(clearTarget);
+      clearTarget = window.setTimeout(() => { target = null; render(); }, 1000);
+      render();
+    };
+
+    track.addEventListener('scroll', () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        index = Math.round(track.scrollLeft / width());
+        if (target !== null && Math.abs(track.scrollLeft - target * width()) < 2) target = null;
+        render();
+      });
+    }, { passive: true });
+    prev.addEventListener('click', () => step(-1));
+    next.addEventListener('click', () => step(1));
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+    });
+    // Keep the same slide in view when the width changes (rotation, window resize).
+    window.addEventListener('resize', () => track.scrollTo({ left: index * width(), behavior: 'auto' }));
+    render();
+  }
+</script>
