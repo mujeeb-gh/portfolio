@@ -11,15 +11,12 @@ export const projects: Project[] = [
     id: 'grad-paddy',
     title: 'Grad Paddy',
     summary:
-      'A company I co-founded, building an AI agent that guides students through study-abroad applications. The agent keeps long sessions in durable storage and stops for the student’s approval before any action that writes data.',
+      'A company I co-founded, building an AI agent that guides students through study-abroad applications. The agent helps them find programmes, track deadlines and draft documents, and asks for approval before it saves changes to their applications.',
     context: 'Co-founded in Aug 2026. Registered company, started at the Google Cloud Rapid Agent Hackathon.',
     traction: gradPaddyTraction,
-    video: 'Je6jsfGuVA4',
-    stack: 'Google ADK, Gemini, FastAPI, Firestore, Elasticsearch, Next.js',
-    links: {
-      github: 'https://github.com/olamideba/grad-paddy',
-      live: 'https://gradpaddy.com',
-    },
+    video: 'qMre-0SiTYw',
+    stack: 'Google ADK, Gemini, FastAPI, PostgreSQL with pgvector, Redis, Next.js',
+    links: { live: 'https://gradpaddy.com' },
     sections: [
       {
         heading: 'The company',
@@ -31,6 +28,25 @@ export const projects: Project[] = [
         heading: 'Traction',
         paragraphs: [gradPaddyTraction],
       },
+      {
+        heading: 'Architecture',
+        paragraphs: [
+          'The student talks to one agent, Paddy, which hands work to specialist agents for discovery, research, applications, writing and planning. They run on Google ADK with Gemini models, behind a FastAPI backend.',
+          'Conversations are stored in PostgreSQL, so a session can be picked up later. Creating an application, saving to the shortlist or ticking off a plan task shows an approval card first, and the change is made only after the student approves it.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'grad-paddy-hackathon',
+    title: 'Grad Paddy (hackathon version)',
+    summary:
+      'The original Grad Paddy: an agent that helps students find graduate programmes and plan applications. It keeps long sessions in durable storage and stops for the student’s approval before any action that writes data.',
+    context: 'Google Cloud Rapid Agent Hackathon, 2026',
+    video: 'Je6jsfGuVA4',
+    stack: 'Google ADK, Gemini, FastAPI, Firestore, Elasticsearch, Next.js',
+    links: { github: 'https://github.com/olamideba/grad-paddy' },
+    sections: [
       {
         heading: 'What it is',
         paragraphs: [
