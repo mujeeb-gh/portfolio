@@ -1,7 +1,6 @@
 export interface ProjectLinks {
   github?: string;
   live?: string;
-  video?: string;
   writeup?: string;
   doi?: string;
 }
@@ -16,6 +15,8 @@ export interface Project {
   title: string;
   summary: string;
   context: string;
+  traction?: string;
+  video?: string; // YouTube id of the demo, shown as an embed
   stack: string;
   links?: ProjectLinks;
   sections?: ProjectSection[]; // present => gets a page at /projects/<id>/

@@ -5,7 +5,6 @@
 export const profile = {
   name: 'Olamide Balogun',
   role: 'Applied AI Engineer, Lagos, Nigeria',
-  seeking: 'Applying to thesis-based MSc programmes in Computer Science for 2027.',
   interest: {
     lead: "I'm interested in when language-model systems can be trusted:",
     items: [
@@ -88,9 +87,25 @@ export const researchProjects: ResearchProject[] = [
   },
 ];
 
-export const experience = [
+export interface Experience {
+  role: string;
+  org: string;
+  period: string;
+  note: string;
+  detail?: string; // longer version of `note`, shown on /engineering
+}
+
+export const experience: Experience[] = [
+  { role: 'Co-founder', org: 'Grad Paddy', period: 'Aug 2026 to present', note: 'AI agent that guides students through study-abroad applications.' },
   { role: 'Applied AI Engineer', org: 'AppsLevel (remote)', period: 'May 2026 – present', note: 'Retrieval pipeline and backend for personalised explanations and quizzes in a learning product.' },
-  { role: 'Product Operations Officer', org: 'Lendsqr', period: 'Mar 2025 – Dec 2025', note: 'Built a retrieval-based support assistant over 15,000 past support tickets.' },
+  {
+    role: 'Product Operations Officer',
+    org: 'Lendsqr',
+    period: 'Mar 2025 – Dec 2025',
+    note: 'Built a retrieval-based support assistant over 15,000 past support tickets.',
+    detail:
+      'Technical product owner for 3 lender clients from onboarding to go-live. Wrote PRDs and ran QA and client demos, including a 3-hour walkthrough and a board presentation. Handled 10+ escalations a day. Built a RAG support assistant over 15,000 past tickets.',
+  },
   { role: 'Software Engineering Intern', org: 'Lendsqr', period: 'Aug 2024 – Feb 2025', note: 'Built and self-hosted an internal RAG assistant that replaced a paid tool.' },
   { role: 'Machine Learning Intern', org: 'eProcess, Ecobank', period: 'Jun 2023 – Sep 2023', note: 'Salary prediction model (R² 0.91) and a face-recognition prototype.' },
 ];

@@ -62,8 +62,7 @@ p:last-child { margin-bottom: 0; }
 .intro { display: grid; grid-template-columns: 1fr; gap: 1.5rem; padding: 2rem 0 0.5rem; }
 .intro img { width: 8.5rem; height: 8.5rem; object-fit: cover; display: block; }
 .intro h1 { font-size: 2.25rem; margin-bottom: 0.25rem; }
-.intro .role { color: var(--ink-2); margin-bottom: 0.25rem; }
-.intro .seeking { color: var(--ink-2); margin-bottom: 1rem; }
+.intro .role { color: var(--ink-2); margin-bottom: 1rem; }
 .intro .interest { font-size: 1.2rem; margin-bottom: 0.35rem; }
 .intro .interest-list { font-size: 1.2rem; margin: 0 0 1rem; padding-left: 1.1rem; }
 .intro .interest-list li { margin-bottom: 0.2rem; }
@@ -95,6 +94,10 @@ section > h2 { font-size: 0.85rem; letter-spacing: 0.08em; text-transform: upper
 
 .small { font-size: 1rem; color: var(--ink-2); }
 
+/* ----- Video embeds ----- */
+.video { aspect-ratio: 16 / 9; margin: 0 0 1em; background: var(--rule); }
+.video iframe { display: block; width: 100%; height: 100%; border: 0; }
+
 /* ----- Write-up pages ----- */
 .article-head { padding: 2rem 0 0.5rem; }
 .article-head h1 { font-size: 2rem; margin-bottom: 0.5rem; }
@@ -110,6 +113,6 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 
 @media print {
   body { background: #fff; font-size: 11pt; }
-  .site-nav .nav-links { display: none; }
+  .site-nav .nav-links, .video { display: none; }
   a { color: var(--ink); }
 }

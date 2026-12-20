@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import YouTube from '../components/YouTube.astro';
 import { projects } from '../../data/projects';
 import { posts } from '../../data/posts';
 import { experience } from '../../data/research';
@@ -7,7 +8,6 @@ import { experience } from '../../data/research';
 const linkLabels: Record<string, string> = {
   github: 'Code',
   live: 'Live',
-  video: 'Demo video',
   writeup: 'Blog post',
   doi: 'Paper',
 };
@@ -30,6 +30,8 @@ const linkLabels: Record<string, string> = {
         <h3>{p.sections ? <a href={`/projects/${p.id}/`}>{p.title}</a> : p.title}</h3>
         <p class="meta">{p.context}</p>
         <p>{p.summary}</p>
+        {p.traction && <p>Traction: {p.traction}</p>}
+        {p.video && <YouTube id={p.video} title={`${p.title} demo video`} />}
         <p class="small">{p.stack}</p>
         {p.links && (
           <ul class="link-row">
@@ -46,7 +48,7 @@ const linkLabels: Record<string, string> = {
       {experience.map((e) => (
         <li>
           <div class="line"><span>{e.role}, {e.org}</span><span class="when">{e.period}</span></div>
-          <p class="note">{e.note}</p>
+          <p class="note">{e.detail ?? e.note}</p>
         </li>
       ))}
     </ul>

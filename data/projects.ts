@@ -1,19 +1,55 @@
 import { Project } from '../types';
 
+const gradPaddyTraction =
+  '150 waitlist signups, 46 beta users, 20+ user interviews, and $2,000 in Google Cloud credits.';
+
 // Engineering portfolio, shown at /engineering. Projects with `sections` also
 // get a page at /projects/<id>/. The research framing of Parallax lives in
 // data/research.ts; this file describes the systems.
 export const projects: Project[] = [
+  {
+    id: 'grad-paddy',
+    title: 'Grad Paddy',
+    summary:
+      'A company I co-founded, building an AI agent that guides students through study-abroad applications. The agent keeps long sessions in durable storage and stops for the student’s approval before any action that writes data.',
+    context: 'Co-founded in Aug 2026. Registered company, started at the Google Cloud Rapid Agent Hackathon.',
+    traction: gradPaddyTraction,
+    video: 'Je6jsfGuVA4',
+    stack: 'Google ADK, Gemini, FastAPI, Firestore, Elasticsearch, Next.js',
+    links: {
+      github: 'https://github.com/olamideba/grad-paddy',
+      live: 'https://gradpaddy.com',
+    },
+    sections: [
+      {
+        heading: 'The company',
+        paragraphs: [
+          'Grad Paddy began as an entry to the Google Cloud Rapid Agent Hackathon. I co-founded the company in August 2026 to turn it into a product. It is a registered company.',
+        ],
+      },
+      {
+        heading: 'Traction',
+        paragraphs: [gradPaddyTraction],
+      },
+      {
+        heading: 'What it is',
+        paragraphs: [
+          'A routing agent hands work to specialist agents: a larger Gemini model for reasoning and a smaller one for routine tasks. Programme search runs against an Elasticsearch index through MCP tools, so recommendations come from real programme data.',
+          'When an agent pauses for the student, its state is saved to Firestore so the session can resume later. Tool calls that write data are intercepted and held until the student approves them, and the agent’s progress streams to the browser as it runs.',
+        ],
+      },
+    ],
+  },
   {
     id: 'parallax',
     title: 'Parallax',
     summary:
       'A multi-agent debate system that judges whether a research-inquiry email fits a professor’s published work, with every claim tied to a retrieved passage and a human approving any reply.',
     context: 'Qwen Cloud Global AI Hackathon, 2026',
+    video: 'wA0PStZ8JVU',
     stack: 'LangGraph, Qwen, FastAPI, Celery, Postgres with pgvector, Next.js, Alibaba Cloud',
     links: {
       github: 'https://github.com/olamideba/parallax',
-      video: 'https://youtu.be/wA0PStZ8JVU',
       writeup: 'https://olamideba.medium.com/what-if-we-build-for-the-overwhelmed-professor-91cfedadbf58',
     },
     sections: [
@@ -54,38 +90,16 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 'grad-paddy',
-    title: 'Grad Paddy',
-    summary:
-      'An agent that helps students find graduate programmes and plan applications. It keeps long sessions in durable storage and stops for the student’s approval before any action that writes data.',
-    context: 'Google Cloud Rapid Agent Hackathon, 2026. Now being developed into a product at gradpaddy.com.',
-    stack: 'Google ADK, Gemini, FastAPI, Firestore, Elasticsearch, Next.js',
-    links: {
-      github: 'https://github.com/olamideba/grad-paddy',
-      live: 'https://gradpaddy.com',
-      video: 'https://youtu.be/Je6jsfGuVA4',
-    },
-    sections: [
-      {
-        heading: 'What it is',
-        paragraphs: [
-          'A routing agent hands work to specialist agents: a larger Gemini model for reasoning and a smaller one for routine tasks. Programme search runs against an Elasticsearch index through MCP tools, so recommendations come from real programme data.',
-          'When an agent pauses for the student, its state is saved to Firestore so the session can resume later. Tool calls that write data are intercepted and held until the student approves them, and the agent’s progress streams to the browser as it runs.',
-        ],
-      },
-    ],
-  },
-  {
     id: 'cognito',
     title: 'Cognito',
     summary:
       'A voice-first study companion on the Gemini Live API. It talks a learner through a topic, asks Socratic questions, and can see their screen or webcam when they allow it.',
     context: 'Gemini Live Agent Hackathon, 2026',
+    video: 'giShVfu26oE',
     stack: 'Google ADK, Gemini Live API, FastAPI, WebSockets, Firestore, Cloud Run',
     links: {
       github: 'https://github.com/olamideba/cognito',
       live: 'https://cognito-lake-rho.vercel.app/',
-      video: 'https://youtu.be/giShVfu26oE',
     },
     sections: [
       {
