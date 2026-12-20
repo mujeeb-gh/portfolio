@@ -28,7 +28,6 @@ export const profile = {
 export const about = [
   'I graduated in Computer Science from Afe Babalola University in 2024 with first-class honours. My undergraduate thesis on dense retrieval for scholarly question answering became my first journal paper.',
   'Since then I have worked as an AI engineer, building retrieval systems and agents that other people depend on. That work keeps raising the same questions: when does a model ground its answer in evidence, how do you tell, and does any of it hold in a language like Yoruba, which I speak natively but most models barely see in training.',
-  'Those questions are what I want to spend a thesis on.',
 ];
 
 export const publication = {
